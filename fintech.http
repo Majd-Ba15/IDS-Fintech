@@ -1,0 +1,6 @@
+@fintech_HostAddress = http://localhost:5057
+
+GET {{fintech_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
