@@ -15,18 +15,17 @@ namespace fintech.Controllers
             _service = service;
         }
 
-        // GET ALL
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            return Ok(_service.GetAllStudents());
+            var students = await _service.GetAllStudentsAsync();
+            return Ok(students);
         }
 
-        // GET BY ID
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
-            var student = _service.GetStudent(id);
+            var student = await _service.GetStudentAsync(id);
 
             if (student == null)
                 return NotFound();
@@ -34,18 +33,17 @@ namespace fintech.Controllers
             return Ok(student);
         }
 
-        // POST
         [HttpPost]
-        public IActionResult Create(Student student)
+        public async Task<IActionResult> Create(Student student)
         {
-            return Ok(_service.CreateStudent(student));
+            var result = await _service.CreateStudentAsync(student);
+            return Ok(result);
         }
 
-        // PUT
         [HttpPut("{id}")]
-        public IActionResult Update(int id, Student student)
+        public async Task<IActionResult> Update(int id, Student student)
         {
-            var s = _service.UpdateStudent(id, student);
+            var s = await _service.UpdateStudentAsync(id, student);
 
             if (s == null)
                 return NotFound();
@@ -53,16 +51,31 @@ namespace fintech.Controllers
             return Ok(s);
         }
 
-        // DELETE
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var result = _service.DeleteStudent(id);
+            var result = await _service.DeleteStudentAsync(id);
 
             if (!result)
                 return NotFound();
 
             return Ok("Deleted Successfully");
+        }
+
+        
+        [HttpGet("calculate")]
+        public async Task<IActionResult> Calculate()
+        {
+            var result = await _service.RandomCalculationAsync();
+            return Ok(result);
+        }
+
+        
+        [HttpGet("parallel")]
+        public async Task<IActionResult> Parallel()
+        {
+            var result = await _service.ParallelCalculationAsync();
+            return Ok(result);
         }
     }
 }

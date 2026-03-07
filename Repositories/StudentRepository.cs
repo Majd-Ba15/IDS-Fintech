@@ -1,4 +1,5 @@
 ﻿using fintech.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace fintech.Repositories
 {
@@ -11,31 +12,26 @@ namespace fintech.Repositories
             _context = context;
         }
 
-        // GET ALL
-        public List<Student> GetAll()
+        public async Task<List<Student>> GetAllAsync()
         {
-            return _context.Students.ToList();
+            return await _context.Students.ToListAsync();
         }
 
-        // GET BY ID
-        public Student? GetById(int id)
+        public async Task<Student?> GetByIdAsync(int id)
         {
-            return _context.Students.Find(id);
+            return await _context.Students.FindAsync(id);
         }
 
-        // CREATE
-        public Student Add(Student student)
+        public async Task<Student> CreateAsync(Student student)
         {
             _context.Students.Add(student);
-            _context.SaveChanges();
-
+            await _context.SaveChangesAsync();
             return student;
         }
 
-        // UPDATE
-        public Student? Update(int id, Student student)
+        public async Task<Student?> UpdateAsync(int id, Student student)
         {
-            var s = _context.Students.Find(id);
+            var s = await _context.Students.FindAsync(id);
 
             if (s == null)
                 return null;
@@ -44,21 +40,20 @@ namespace fintech.Repositories
             s.MajorId = student.MajorId;
             s.AverageGrade = student.AverageGrade;
 
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             return s;
         }
 
-        // DELETE
-        public bool Delete(int id)
+        public async Task<bool> DeleteAsync(int id)
         {
-            var student = _context.Students.Find(id);
+            var s = await _context.Students.FindAsync(id);
 
-            if (student == null)
+            if (s == null)
                 return false;
 
-            _context.Students.Remove(student);
-            _context.SaveChanges();
+            _context.Students.Remove(s);
+            await _context.SaveChangesAsync();
 
             return true;
         }
